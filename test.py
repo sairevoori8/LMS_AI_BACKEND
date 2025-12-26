@@ -1,19 +1,15 @@
+from chatbot import Chatbot
+import asyncio
+from dotenv import load_dotenv, dotenv_values 
+load_dotenv()
 import os
+print("Loaded environment variables:", dotenv_values())
+print(os.getenv("GROQ_API_KEY"))
 
-from groq import Groq
-
-client = Groq(
-    api_key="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",
-)
-
-chat_completion = client.chat.completions.create(
-    messages=[
-        {
-            "role": "user",
-            "content": "Explain the importance of fast language models",
-        }
-    ],
-    model="llama-3.3-70b-versatile",
-)
-
-print(chat_completion.choices[0].message.content)
+Cb = Chatbot()
+async def test_get_response():
+    user_message = "What is the capital of France?"
+    prev_message = "The capital of Germany is Berlin."
+    response = await Cb.get_response(user_message, prev_message)
+    print("Response from get_response:", response)
+asyncio.run(test_get_response())
