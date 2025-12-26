@@ -3,8 +3,6 @@ import asyncio
 from dotenv import load_dotenv, dotenv_values 
 load_dotenv()
 import os
-
-
 Cb = Chatbot()
 async def test_get_response():
     user_message = "What is the capital of France?"
